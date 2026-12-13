@@ -1,0 +1,232 @@
+{
+  "formatVersion": 3,
+  "dimension": "2d",
+  "id": "scene-bbca8524-c584-4d75-8f57-4345d24273a7",
+  "scriptFiles": [
+    "scripts/monster.js"
+  ],
+  "worldEnvironment": {
+    "type": "world-environment",
+    "background": "#252936",
+    "slideTolerance": 0,
+    "cursor": {
+      "type": "browser",
+      "style": "default"
+    },
+    "lighting": {
+      "ambientColor": "#e5f4ff",
+      "ambientIntensity": 1.9
+    }
+  },
+  "physics": {
+    "gravity": [
+      0,
+      -9.81,
+      0
+    ]
+  },
+  "camera": {
+    "position": [
+      0,
+      0,
+      10
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "fieldOfView": 55
+  },
+  "entities": [
+    {
+      "id": "b4251ffe-d858-4835-98e2-ce50fad7e375",
+      "name": "Monster",
+      "isSceneRoot": true,
+      "groups": [],
+      "receiveShadow": true,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "type": "group",
+      "billboard": false,
+      "billboardX": true,
+      "billboardY": true,
+      "billboardZ": true
+    },
+    {
+      "id": "4fcb0401-11c2-4257-a17f-de462da126dc",
+      "name": "Monster",
+      "parentId": "b4251ffe-d858-4835-98e2-ce50fad7e375",
+      "groups": [],
+      "receiveShadow": true,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "type": "collider",
+      "physicsType": "dynamic",
+      "mass": 1,
+      "lockRotation": false,
+      "shape": "box",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "friction": 0.5,
+      "restitution": 0,
+      "isSensor": false
+    },
+    {
+      "id": "e6eb2ff5-ea6b-4d06-ace7-8c0e1bdeef14",
+      "name": "Sprite",
+      "parentId": "4fcb0401-11c2-4257-a17f-de462da126dc",
+      "groups": [],
+      "receiveShadow": true,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "type": "sprite",
+      "textureAssetId": "assets/Pixel-Art Monster Sprite Grid.png",
+      "color": "#ffffff",
+      "billboard": false,
+      "antialias": true,
+      "billboardX": true,
+      "billboardY": true,
+      "billboardZ": true,
+      "textureRepeatEnabled": false,
+      "textureRepeatX": 1,
+      "textureRepeatY": 1,
+      "textureCrop": {
+        "width": 280,
+        "height": 248,
+        "offsetX": 0,
+        "offsetY": 0,
+        "unit": "pixels"
+      },
+      "animation": {
+        "enabled": true,
+        "frameWidth": 1774,
+        "frameHeight": 887,
+        "sequences": [
+          {
+            "name": "Default",
+            "frames": [
+              0
+            ],
+            "framesPerSecond": 8,
+            "loop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c0529dbf-2095-4b51-9e67-7f1d6d326326",
+      "name": "Healthbar Background",
+      "parentId": "4fcb0401-11c2-4257-a17f-de462da126dc",
+      "groups": [],
+      "renderOrder": 10,
+      "receiveShadow": false,
+      "position": [
+        0,
+        0.72,
+        0.08
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "type": "geometry",
+      "geometryType": "box",
+      "color": "#261b24",
+      "size": [
+        1.25,
+        0.14,
+        0.04
+      ],
+      "roughness": 0.82,
+      "metalness": 0,
+      "material": {
+        "shaderMode": "unlit"
+      }
+    },
+    {
+      "id": "12c19621-9985-46ae-a479-3afbac7988b1",
+      "name": "Healthbar Fill",
+      "parentId": "4fcb0401-11c2-4257-a17f-de462da126dc",
+      "groups": [],
+      "renderOrder": 11,
+      "receiveShadow": false,
+      "position": [
+        0,
+        0.72,
+        0.11
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "type": "geometry",
+      "geometryType": "box",
+      "color": "#ff4761",
+      "size": [
+        1.1,
+        0.08,
+        0.04
+      ],
+      "roughness": 0.82,
+      "metalness": 0,
+      "material": {
+        "shaderMode": "unlit"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+CUSTOM UI
+
+Each 2D UI node uses one HTML project file at ui/<node-id>.html. Creating a 2D UI node creates that file with a basic document, a <style> block, and a <body>. Use the Open HTML Asset button below the node preview to open the file in the Assets workspace.
+
+The HTML document is the source of truth for 2D UI; styles belong in its <style> block. 2D UI nodes do not have script attachments or a render-layer setting. Attach JavaScript to the scene when behavior is needed. Scene scripts can query 2D UI nodes in play mode with await scene.getNode("HUD").querySelector("#score"). Queries return asynchronous remote element handles rather than exposing the iframe's DOM objects; use the handle methods documented in the scene script API (see javascript-game-api.txt, section scene and nodes).
+
+Project images can be referenced by asset name, filename, or ID with #, for example <img src="#site-logo">, <img src="#<asset-id>">, or background-image: url("#Site Logo").
+
+In 2D scenes, a UI node is a canvas-textured 16:9 plane at its scene transform. Its position, rotation, and scale use the standard scene-node controls, and it scales with the scene camera, including editor zoom in 2D mode.
+
+Enable Runtime HTML overlay in the node inspector to render that panel as live HTML above the scene canvas during play mode. Overlay panels fill the scene viewport and receive native browser pointer, touch, keyboard, and form-control behavior; they are not rendered as a scene plane. The editor preview and edit-mode scene view remain canvas-backed.
+
+In 3D scenes, each 3D UI node contains exactly one Container, Text, Button, Image, Text Input, Toggle, Slider, Dropdown, Checkbox, or Progress Bar component. The component renders as one canvas-textured plane using the node's position, rotation, and scale; the Billboard toggle makes it face the camera. Create another 3D UI node for each additional component. Text and Button content supports multiple lines.
+
+Controls do not render a separate label. Containers support configurable corner radii. Buttons use their Active background color while pressed, and Toggles use their Active background color while checked. Every 3D UI component is hit-tested for mouse clicks and touch taps by default. Toggle and Checkbox update their checked state and emit change; Slider updates while dragging and emits input as it moves and change on release; Dropdown uses left and right arrows to select the previous or next option, wrapping at either end. The display-only Progress Bar still emits click events. UI events include the pointer device and control; control values are strings. Use game.ui.on from scene scripts to listen for component events, as described in the scene script API (see javascript-game-api.txt, section input signals and physics events).
+
+3D UI nodes also support the same material controls as geometry and model nodes, including shader mode, color, roughness, metalness, opacity, transparency, alpha testing, render side, emissive settings, and material maps. Billboard UI uses a camera-facing mesh so these material settings apply in both billboard and fixed-orientation modes.
+
+HTML is rendered in a sandboxed document. External network requests, forms, nested frames, embedded objects, inline event-handler attributes, and embedded scripts are blocked or removed. Scene scripts provide the scene API and can communicate with UI through DOM queries and game.signals.
+
+For canvas-backed panels, the editor and play-mode runtime captures DOM changes to the canvas-textured plane at up to 30 frames per second. Chromium rasterizes each snapshot through SVG foreignObject; HTML and CSS are best-effort. Image elements, CSS background images, and readable canvas/video pixels are copied into SVG image layers because nested image resources do not render reliably inside foreignObject. Readback or rasterization errors are reported and leave the last successfully rendered frame in place.
+
+Flux 1.1.0 supports only ui/<node-id>.html for 2D UI. Older directory-based UI files are not migrated automatically.

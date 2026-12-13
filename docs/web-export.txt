@@ -1,0 +1,11 @@
+WEB EXPORT
+
+Use Export in a project workspace to create a self-contained static website folder. The folder includes the playable runtime, the project's active scene, all project scenes, attached scripts and UI files, and project assets.
+
+Choose a parent folder in the native folder picker. Flux creates a new <project-name>-web folder there and does not overwrite an existing export. Upload the generated folder's contents to a static web host; opening index.html directly from the filesystem is not supported because the game loads its data with fetch.
+
+To play locally without uploading the project, run Start Game.bat on Windows, Start Game.command on macOS, or start-game.sh on Linux. The launcher requires Node.js 18 or newer, starts a server bound to the local computer only, and opens the game in the default browser. Keep the launcher window open while playing; close it or press Ctrl+C to stop the server.
+
+Append ?quality=performance to the game URL to disable antialiasing and cap the renderer pixel ratio for lower GPU load.
+
+Web is currently the only available export target.

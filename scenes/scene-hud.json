@@ -1,0 +1,94 @@
+{
+  "formatVersion": 3,
+  "dimension": "3d",
+  "id": "scene-a5557ff5-bf0d-4060-a6f1-0a0b4ce6eb9b",
+  "scriptFiles": [
+    "scripts/hud.js"
+  ],
+  "worldEnvironment": {
+    "type": "world-environment",
+    "background": "#252936",
+    "slideTolerance": 0,
+    "cursor": {
+      "type": "browser",
+      "style": "default"
+    },
+    "lighting": {
+      "ambientColor": "#e5f4ff",
+      "ambientIntensity": 1.9
+    }
+  },
+  "physics": {
+    "gravity": [
+      0,
+      -9.81,
+      0
+    ]
+  },
+  "camera": {
+    "position": [
+      0,
+      4,
+      8
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "fieldOfView": 55
+  },
+  "entities": [
+    {
+      "id": "55184b53-685c-4faa-97d4-a8087213e44f",
+      "name": "HUD",
+      "isSceneRoot": true,
+      "groups": [],
+      "receiveShadow": true,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "type": "group",
+      "billboard": false,
+      "billboardX": true,
+      "billboardY": true,
+      "billboardZ": true
+    },
+    {
+      "id": "59a6800e-5f9b-47bb-b667-a2811925d527",
+      "name": "2D UI",
+      "parentId": "55184b53-685c-4faa-97d4-a8087213e44f",
+      "groups": [],
+      "receiveShadow": true,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "type": "ui",
+      "overlay": true
+    }
+  ]
+}

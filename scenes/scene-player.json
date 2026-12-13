@@ -1,0 +1,316 @@
+{
+  "formatVersion": 3,
+  "dimension": "3d",
+  "id": "main",
+  "scriptFiles": [
+    "scripts/player.js",
+    "scripts/player-attacks.js"
+  ],
+  "scriptParams": {
+    "monsterSpawnIntervalSeconds": 1,
+    "playerAttackType": "orbital"
+  },
+  "worldEnvironment": {
+    "type": "world-environment",
+    "background": "#252936",
+    "slideTolerance": 0,
+    "cursor": {
+      "type": "browser",
+      "style": "default"
+    },
+    "lighting": {
+      "ambientColor": "#e5f4ff",
+      "ambientIntensity": 1.9
+    }
+  },
+  "physics": {
+    "gravity": [
+      0,
+      -9.81,
+      0
+    ]
+  },
+  "camera": {
+    "position": [
+      0,
+      4,
+      8
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "fieldOfView": 55
+  },
+  "entities": [
+    {
+      "id": "ee5d20e8-6863-4e37-b8d4-2aff4b167605",
+      "name": "Player",
+      "isSceneRoot": true,
+      "groups": [],
+      "receiveShadow": true,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "type": "group",
+      "billboard": false,
+      "billboardX": true,
+      "billboardY": true,
+      "billboardZ": true
+    },
+    {
+      "id": "293c9297-8575-4ea8-89fa-b3a4af45f432",
+      "name": "Player",
+      "parentId": "ee5d20e8-6863-4e37-b8d4-2aff4b167605",
+      "groups": [],
+      "receiveShadow": true,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "type": "collider",
+      "physicsType": "dynamic",
+      "mass": 1,
+      "lockRotation": false,
+      "shape": "box",
+      "size": [
+        1,
+        1,
+        0.2
+      ],
+      "friction": 0.5,
+      "restitution": 0,
+      "isSensor": false
+    },
+    {
+      "id": "727deae8-b790-455c-b95d-1c8396056e3d",
+      "name": "Attack Area",
+      "parentId": "293c9297-8575-4ea8-89fa-b3a4af45f432",
+      "groups": [],
+      "receiveShadow": true,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        3,
+        2,
+        2
+      ],
+      "type": "trigger-area",
+      "shape": "box",
+      "size": [
+        2,
+        2,
+        2
+      ],
+      "eventName": "attack-start",
+      "leaveEventName": "attack-end"
+    },
+    {
+      "id": "618bf285-e5c9-4c96-8586-c4fb9ebcb777",
+      "name": "Camera",
+      "parentId": "293c9297-8575-4ea8-89fa-b3a4af45f432",
+      "groups": [],
+      "receiveShadow": true,
+      "position": [
+        0.06398920807203146,
+        -0.0639897939143057,
+        9.56607998473816
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "type": "camera",
+      "projection": "perspective",
+      "active": true,
+      "orbitControls": false,
+      "fieldOfView": 55,
+      "orthographicSize": 10,
+      "nearClip": 0.1,
+      "farClip": 1000,
+      "postProcessing": {
+        "bloom": {
+          "enabled": false,
+          "strength": 0.6,
+          "radius": 0.3,
+          "threshold": 0.8
+        },
+        "chromaticAberration": {
+          "enabled": false,
+          "strength": 0.75
+        },
+        "depthOfField": {
+          "enabled": false,
+          "focusDistance": 10,
+          "focalLength": 5,
+          "bokehScale": 1
+        }
+      }
+    },
+    {
+      "id": "5d8f11cb-fe68-4954-b61d-8a0c313a33a0",
+      "name": "Player",
+      "parentId": "293c9297-8575-4ea8-89fa-b3a4af45f432",
+      "groups": [],
+      "receiveShadow": true,
+      "position": [
+        -0.007980783897741317,
+        0.02029615724351802,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.7206317254586009,
+        0.959407685512964,
+        1
+      ],
+      "type": "sprite",
+      "textureAssetId": "assets/Pixel Art Wizard Animation Sprite Sheet.png",
+      "color": "#ffffff",
+      "billboard": false,
+      "antialias": true,
+      "billboardX": true,
+      "billboardY": true,
+      "billboardZ": true,
+      "textureRepeatEnabled": false,
+      "textureRepeatX": 1,
+      "textureRepeatY": 1,
+      "textureCrop": {
+        "width": 569,
+        "height": 799,
+        "offsetX": 0,
+        "offsetY": 0,
+        "unit": "pixels"
+      },
+      "animation": {
+        "enabled": true,
+        "frameWidth": 1536,
+        "frameHeight": 1024,
+        "sequences": [
+          {
+            "name": "Default",
+            "frames": [
+              0
+            ],
+            "framesPerSecond": 8,
+            "loop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "8114e443-e31c-4e82-8481-aa9448026ec7",
+      "name": "Healthbar Background",
+      "parentId": "293c9297-8575-4ea8-89fa-b3a4af45f432",
+      "groups": [],
+      "renderOrder": 10,
+      "receiveShadow": false,
+      "position": [
+        0,
+        0.72,
+        0.08
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "type": "geometry",
+      "geometryType": "box",
+      "color": "#261b24",
+      "size": [
+        1.25,
+        0.14,
+        0.04
+      ],
+      "roughness": 0.82,
+      "metalness": 0,
+      "material": {
+        "shaderMode": "unlit"
+      }
+    },
+    {
+      "id": "eece8983-17fe-4f66-9955-39144be4677b",
+      "name": "Healthbar Fill",
+      "parentId": "293c9297-8575-4ea8-89fa-b3a4af45f432",
+      "groups": [],
+      "renderOrder": 11,
+      "receiveShadow": false,
+      "position": [
+        0,
+        0.72,
+        0.11
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "type": "geometry",
+      "geometryType": "box",
+      "color": "#58e36a",
+      "size": [
+        1.1,
+        0.08,
+        0.04
+      ],
+      "roughness": 0.82,
+      "metalness": 0,
+      "material": {
+        "shaderMode": "unlit"
+      }
+    }
+  ]
+}

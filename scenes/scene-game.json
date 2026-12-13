@@ -1,0 +1,207 @@
+{
+  "formatVersion": 3,
+  "dimension": "3d",
+  "id": "scene-3dc2b91b-1bdc-40b7-8043-0217fdacce5a",
+  "scriptFiles": [
+    "scripts/spawner.js"
+  ],
+  "scriptParams": {
+    "monsterSpawnRadius": 2
+  },
+  "worldEnvironment": {
+    "type": "world-environment",
+    "background": "#252936",
+    "slideTolerance": 0,
+    "cursor": {
+      "type": "browser",
+      "style": "default"
+    },
+    "lighting": {
+      "ambientColor": "#e5f4ff",
+      "ambientIntensity": 1.9
+    }
+  },
+  "physics": {
+    "gravity": [
+      0,
+      0,
+      0
+    ]
+  },
+  "camera": {
+    "position": [
+      0,
+      0,
+      10
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "fieldOfView": 55
+  },
+  "entities": [
+    {
+      "id": "f2ba2cf3-d10c-4d0c-a06d-c229c7cda4df",
+      "name": "Game",
+      "isSceneRoot": true,
+      "groups": [],
+      "receiveShadow": true,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "type": "group",
+      "billboard": false,
+      "billboardX": true,
+      "billboardY": true,
+      "billboardZ": true
+    },
+    {
+      "id": "dc4b5f54-8f4b-4689-950f-228b3c8e7d1a",
+      "name": "Scene Instance",
+      "parentId": "f2ba2cf3-d10c-4d0c-a06d-c229c7cda4df",
+      "groups": [],
+      "receiveShadow": true,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "type": "scene-instance",
+      "sceneId": "scene-a5557ff5-bf0d-4060-a6f1-0a0b4ce6eb9b",
+      "overrides": []
+    },
+    {
+      "id": "7118a596-84c7-404e-aca0-04090eae3db8",
+      "name": "Background",
+      "parentId": "f2ba2cf3-d10c-4d0c-a06d-c229c7cda4df",
+      "groups": [],
+      "receiveShadow": true,
+      "position": [
+        0,
+        -0.9042523742205528,
+        -1.669848240450941
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        46.64749022669466,
+        26.385834596045378,
+        1
+      ],
+      "type": "sprite",
+      "textureAssetId": "assets/Elemental-Grove_-Ancient-Ruins-and-Ponds-pixel-art.png",
+      "color": "#ffffff",
+      "billboard": false,
+      "antialias": false,
+      "billboardX": true,
+      "billboardY": true,
+      "billboardZ": true,
+      "textureRepeatEnabled": false,
+      "textureRepeatX": 100,
+      "textureRepeatY": 100,
+      "textureCrop": {
+        "width": 512,
+        "height": 341,
+        "offsetX": 0,
+        "offsetY": 0,
+        "unit": "pixels"
+      },
+      "animation": {
+        "enabled": true,
+        "frameWidth": 512,
+        "frameHeight": 341,
+        "sequences": [
+          {
+            "name": "Default",
+            "frames": [
+              0
+            ],
+            "framesPerSecond": 8,
+            "loop": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "798f9e3f-124d-4068-a6fa-1c853d202473",
+      "name": "Monster",
+      "parentId": "f2ba2cf3-d10c-4d0c-a06d-c229c7cda4df",
+      "enabled": true,
+      "groups": [],
+      "receiveShadow": true,
+      "position": [
+        3.8303914550397096,
+        5.05122605793244,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "type": "scene-instance",
+      "sceneId": "scene-bbca8524-c584-4d75-8f57-4345d24273a7",
+      "overrides": []
+    },
+    {
+      "id": "b068789d-3adc-4864-8e78-2d2ef27e65f2",
+      "name": "Player",
+      "parentId": "f2ba2cf3-d10c-4d0c-a06d-c229c7cda4df",
+      "enabled": true,
+      "groups": [],
+      "receiveShadow": true,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "type": "scene-instance",
+      "sceneId": "main",
+      "scriptParams": {
+        "playerAttackRadius": 9
+      }
+    }
+  ]
+}

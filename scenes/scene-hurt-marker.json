@@ -1,0 +1,118 @@
+{
+  "formatVersion": 3,
+  "dimension": "3d",
+  "id": "scene-442fdc06-527b-4304-9891-3f93b3fc0564",
+  "scriptFiles": [],
+  "worldEnvironment": {
+    "type": "world-environment",
+    "background": "#252936",
+    "slideTolerance": 0,
+    "cursor": {
+      "type": "browser",
+      "style": "default"
+    },
+    "lighting": {
+      "ambientColor": "#e5f4ff",
+      "ambientIntensity": 1.9
+    }
+  },
+  "physics": {
+    "gravity": [
+      0,
+      -9.81,
+      0
+    ]
+  },
+  "camera": {
+    "position": [
+      0,
+      4,
+      8
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "fieldOfView": 55
+  },
+  "entities": [
+    {
+      "id": "9daec9fe-0d1e-4b34-93bb-79fd26c3fd23",
+      "name": "Hurt Marker",
+      "isSceneRoot": true,
+      "groups": [],
+      "receiveShadow": true,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "type": "group",
+      "billboard": false,
+      "billboardX": true,
+      "billboardY": true,
+      "billboardZ": true
+    },
+    {
+      "id": "767b043d-f4d1-4892-a55d-312be558a445",
+      "name": "Text",
+      "parentId": "9daec9fe-0d1e-4b34-93bb-79fd26c3fd23",
+      "groups": [],
+      "receiveShadow": true,
+      "position": [
+        0.423892350935654,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        2,
+        1.5031643822565566,
+        1.5031643822565566
+      ],
+      "type": "world-ui",
+      "component": {
+        "id": "f759ea3f-2f9f-4e9f-93fd-947affdd99c4",
+        "type": "text",
+        "backgroundColor": "#ffffff",
+        "cornerRadius": 0,
+        "activeBackgroundColor": "#cbd5e1",
+        "text": "50",
+        "textColor": "#fb0909",
+        "fontSize": 207.01,
+        "placeholder": "Enter text",
+        "value": "",
+        "checked": false,
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "numberValue": 0,
+        "options": [
+          "Option 1",
+          "Option 2"
+        ],
+        "selectedIndex": 0
+      },
+      "billboard": false,
+      "material": {
+        "shaderMode": "unlit",
+        "envMapIntensity": 0
+      }
+    }
+  ]
+}

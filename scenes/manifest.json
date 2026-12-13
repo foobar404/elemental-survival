@@ -1,0 +1,37 @@
+{
+  "formatVersion": 1,
+  "activeSceneId": "scene-3dc2b91b-1bdc-40b7-8043-0217fdacce5a",
+  "scenes": [
+    {
+      "id": "main",
+      "name": "Player",
+      "file": "scene-player.json"
+    },
+    {
+      "id": "scene-bbca8524-c584-4d75-8f57-4345d24273a7",
+      "name": "Monster",
+      "file": "scene-monster.json"
+    },
+    {
+      "id": "scene-3dc2b91b-1bdc-40b7-8043-0217fdacce5a",
+      "name": "Game",
+      "file": "scene-game.json"
+    },
+    {
+      "id": "scene-84cf18bc-dcf4-428e-a421-96010c525bea",
+      "name": "XP",
+      "file": "scene-xp.json"
+    },
+    {
+      "id": "scene-a5557ff5-bf0d-4060-a6f1-0a0b4ce6eb9b",
+      "name": "HUD",
+      "file": "scene-hud.json"
+    },
+    {
+      "id": "scene-442fdc06-527b-4304-9891-3f93b3fc0564",
+      "name": "Hurt Marker",
+      "file": "scene-hurt-marker.json"
+    }
+  ],
+  "globalScriptFiles": []
+}

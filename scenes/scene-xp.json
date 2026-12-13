@@ -1,0 +1,120 @@
+{
+  "formatVersion": 3,
+  "dimension": "2d",
+  "id": "scene-84cf18bc-dcf4-428e-a421-96010c525bea",
+  "scriptFiles": [],
+  "worldEnvironment": {
+    "type": "world-environment",
+    "background": "#252936",
+    "slideTolerance": 0,
+    "cursor": {
+      "type": "browser",
+      "style": "default"
+    },
+    "lighting": {
+      "ambientColor": "#e5f4ff",
+      "ambientIntensity": 1.9
+    }
+  },
+  "physics": {
+    "gravity": [
+      0,
+      -9.81,
+      0
+    ]
+  },
+  "camera": {
+    "position": [
+      0,
+      0,
+      10
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "fieldOfView": 55
+  },
+  "entities": [
+    {
+      "id": "e62fbc00-035e-411b-acf8-270204680524",
+      "name": "XP",
+      "isSceneRoot": true,
+      "groups": [],
+      "receiveShadow": true,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "type": "group",
+      "billboard": false,
+      "billboardX": true,
+      "billboardY": true,
+      "billboardZ": true
+    },
+    {
+      "id": "905f9631-97a2-49c8-ad21-516127cc2d3b",
+      "name": "Sprite",
+      "parentId": "e62fbc00-035e-411b-acf8-270204680524",
+      "groups": [],
+      "receiveShadow": true,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "type": "sprite",
+      "textureAssetId": "assets/Glowing Swirling Flame Emblem.png",
+      "color": "#ffffff",
+      "billboard": false,
+      "antialias": true,
+      "billboardX": true,
+      "billboardY": true,
+      "billboardZ": true,
+      "textureRepeatEnabled": false,
+      "textureRepeatX": 1,
+      "textureRepeatY": 1,
+      "material": {
+        "shaderMode": "unlit",
+        "baseColor": "#02d41b"
+      },
+      "animation": {
+        "enabled": true,
+        "frameWidth": 1199,
+        "frameHeight": 1312,
+        "sequences": [
+          {
+            "name": "Default",
+            "frames": [
+              0
+            ],
+            "framesPerSecond": 8,
+            "loop": true
+          }
+        ]
+      }
+    }
+  ]
+}
