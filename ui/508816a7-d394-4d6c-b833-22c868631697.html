@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level Up</title>
+  <style>
+    :root {
+      font-synthesis: none; text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --orange: #ff9a32; --pink: #ff3ed1;
+      --violet: #bf49ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%; min-width: 320px; min-height: 100%; margin: 0;
+    }
+
+    body {
+      min-height: 100vh; min-height: 100svh; overflow: hidden; background: transparent;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .screen {
+      position: relative; z-index: 1; width: min(100%, 90rem); min-height: 100vh;
+      min-height: 100svh; display: grid; place-items: center;
+      margin: 0 auto; padding: clamp(0.8rem, 2.2vw, 1.55rem) clamp(0.8rem, 3.2vw, 2.6rem) 1rem;
+    }
+
+    .screen[hidden] {
+      display: none;
+    }
+
+    .level-up {
+      align-self: center; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; padding: 0.6rem 0 0.9rem;
+    }
+
+    .title-banner {
+      position: relative; min-width: min(100%, 31rem); padding: 0.48rem 2.8rem 0.62rem; text-align: center;
+      background: linear-gradient(110deg, rgba(34, 20, 15, 0.96), rgba(28, 17, 18, 0.94)); border: 2px solid #ffc54d; clip-path: polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%); filter: drop-shadow(0 0 0.65rem rgba(255, 164, 40, 0.9)) drop-shadow(0 0 1.2rem rgba(255, 76, 25, 0.5));
+    }
+
+    .title-banner::before,
+    .title-banner::after {
+      position: absolute; top: 50%; width: 0.72rem; height: 0.72rem;
+      content: ""; border: 2px solid #ffe486; background: #f5842e; transform: translateY(-50%) rotate(45deg);
+      box-shadow: 0 0 0.7rem #ff9b37;
+    }
+
+    .title-banner::before {
+      left: 0.72rem;
+    }
+
+    .title-banner::after {
+      right: 0.72rem;
+    }
+
+    h1 {
+      margin: 0; color: #fff1b7; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.35rem, 6vw, 4.2rem);
+      font-weight: 900; letter-spacing: 0.035em; line-height: 1; text-shadow: 0 2px 0 #b44719, 0 0 1rem rgba(255, 207, 87, 0.7);
+    }
+
+    .subtitle {
+      margin: 0.8rem 0 0; color: #e4d7bd; font-size: 0.72rem; font-weight: 750;
+      letter-spacing: 0.22em; text-shadow: 0 2px 5px #000; text-transform: uppercase;
+    }
+
+    .upgrades {
+      width: min(100%, 58rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.75rem, 2vw, 1.35rem);
+      margin-top: clamp(1.15rem, 3vh, 1.8rem);
+    }
+
+    .upgrade {
+      --accent: var(--orange); --glow: rgba(255, 118, 34, 0.58); position: relative; min-width: 0;
+      min-height: clamp(16rem, 39vh, 20rem); display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 0.68rem; padding: 1.35rem 1.05rem 1.25rem; color: #fff8ef;
+      text-align: center; border: 2px solid color-mix(in srgb, var(--accent) 78%, white 22%); border-radius: 0.75rem 0.2rem 0.75rem 0.2rem; background:
+        linear-gradient(145deg, rgba(23, 16, 18, 0.96), rgba(14, 15, 22, 0.94) 70%),
+        rgba(13, 14, 20, 0.94);
+      box-shadow: 0 0 1.1rem var(--glow), inset 0 0 1.8rem rgba(0, 0, 0, 0.35); cursor: pointer; transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, background 160ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .upgrade:nth-child(2) {
+      --accent: var(--pink); --glow: rgba(255, 49, 214, 0.5);
+    }
+
+    .upgrade:nth-child(3) {
+      --accent: var(--violet); --glow: rgba(174, 64, 255, 0.55);
+    }
+
+    .upgrade::before,
+    .upgrade::after {
+      position: absolute; width: 0.78rem; height: 0.78rem; content: "";
+      border: 2px solid var(--accent); background: #24151d; transform: rotate(45deg); box-shadow: 0 0 0.6rem var(--glow);
+    }
+
+    .upgrade::before {
+      top: -0.48rem; left: calc(50% - 0.39rem);
+    }
+
+    .upgrade::after {
+      bottom: -0.48rem; left: calc(50% - 0.39rem);
+    }
+
+    .upgrade:hover,
+    .upgrade:focus-visible {
+      transform: translateY(-0.3rem); box-shadow: 0 0 1.8rem var(--glow), inset 0 0 2rem rgba(0, 0, 0, 0.32);
+    }
+
+    .upgrade:focus-visible {
+      outline: 2px solid #fff3c6; outline-offset: 4px;
+    }
+
+    .upgrade.is-selected {
+      border-color: #ffe085; background: linear-gradient(145deg, rgba(52, 28, 14, 0.96), rgba(22, 16, 20, 0.96) 74%); box-shadow: 0 0 1.3rem rgba(255, 145, 39, 0.82), 0 0 2.3rem rgba(255, 89, 26, 0.38), inset 0 0 2rem rgba(255, 119, 36, 0.09);
+    }
+
+    .upgrade.is-selected::before,
+    .upgrade.is-selected::after {
+      border-color: #ffe28a; background: #f99034;
+    }
+
+    .upgrade__icon {
+      width: 4.15rem; height: 4.15rem; display: grid; place-items: center;
+      margin-bottom: 0.15rem; color: var(--accent); filter: drop-shadow(0 0 0.75rem var(--glow));
+    }
+
+    .upgrade__icon svg {
+      width: 100%; height: 100%; overflow: visible;
+    }
+
+    .upgrade__name {
+      margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.2rem, 2.4vw, 1.65rem); font-weight: 800;
+      letter-spacing: -0.035em; line-height: 1.12; text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+    }
+
+    .upgrade__level {
+      margin: 0; color: #c9ff42; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.12rem, 2.3vw, 1.48rem);
+      font-weight: 800; text-shadow: 0 0 0.8rem rgba(153, 255, 46, 0.32); white-space: nowrap;
+    }
+
+    .upgrade__description {
+      max-width: 15rem; margin: 0.08rem 0 0; color: #eee8e0; font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(0.94rem, 1.8vw, 1.18rem); font-weight: 700; line-height: 1.38;
+    }
+
+    .upgrade:nth-child(3) .upgrade__level {
+      color: #ffed38;
+    }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0;
+      margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 42rem) {
+      body {
+        overflow: auto;
+      }
+
+      .screen {
+        padding: 0.7rem;
+      }
+
+      .title-banner {
+        min-width: min(100%, 25rem); padding: 0.45rem 2rem 0.55rem;
+      }
+
+      .upgrades {
+        gap: 0.65rem; margin-top: 1.25rem;
+      }
+
+      .upgrade {
+        min-height: 15.5rem; gap: 0.55rem; padding: 1.1rem 0.65rem;
+      }
+
+      .upgrade__icon {
+        width: 3.3rem; height: 3.3rem;
+      }
+
+      .upgrade__name {
+        font-size: clamp(1rem, 4vw, 1.35rem);
+      }
+
+      .upgrade__level {
+        font-size: clamp(0.88rem, 3.5vw, 1.12rem);
+      }
+
+      .upgrade__description {
+        font-size: clamp(0.82rem, 3vw, 1rem);
+      }
+    }
+
+    @media (max-width: 32rem) {
+      .screen {
+        min-height: 100svh;
+      }
+
+      .title-banner {
+        min-width: min(100%, 20rem);
+      }
+
+      h1 {
+        font-size: clamp(2rem, 10vw, 2.8rem);
+      }
+
+      .subtitle {
+        margin-top: 0.6rem; font-size: 0.62rem;
+      }
+
+      .upgrades {
+        grid-template-columns: 1fr; width: min(100%, 23rem); gap: 0.8rem; margin-top: 1rem;
+      }
+
+      .upgrade {
+        min-height: 9.1rem; display: grid; grid-template-columns: 3.3rem 1fr; grid-template-rows: auto auto;
+        justify-items: start; column-gap: 0.85rem; row-gap: 0.2rem; padding: 0.75rem 1rem;
+        text-align: left;
+      }
+
+      .upgrade__icon {
+        width: 3rem; height: 3rem; grid-row: 1 / span 2; margin: 0;
+        align-self: center;
+      }
+
+      .upgrade__name {
+        align-self: end; font-size: 1.22rem;
+      }
+
+      .upgrade__level {
+        font-size: 1rem;
+      }
+
+      .upgrade__description {
+        grid-column: 2; max-width: none; margin: 0; font-size: 0.9rem;
+      }
+
+    }
+
+    @media (max-height: 42rem) and (min-width: 42.01rem) {
+      .upgrade {
+        min-height: 14.5rem; gap: 0.48rem; padding-top: 1rem; padding-bottom: 0.95rem;
+      }
+
+      .upgrade__icon {
+        width: 3.2rem; height: 3.2rem;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important; transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="screen" hidden role="dialog" aria-modal="true" aria-labelledby="level-up-title">
+    <section class="level-up" aria-labelledby="level-up-title">
+      <div class="title-banner">
+        <h1 id="level-up-title">Level Up!</h1>
+      </div>
+      <p class="subtitle">Choose an upgrade</p>
+
+      <div class="upgrades" role="group" aria-label="Available upgrades">
+        <button class="upgrade is-selected" type="button" aria-pressed="true">
+          <span class="upgrade__icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M11 49C21 31 34 17 56 7c-8 22-21 35-39 45l-6-3Z" fill="#ffb02e" stroke="#ff5c1e" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M12 50c2-9 5-15 10-19l11 11c-4 5-10 8-21 8Z" fill="#ffef65" stroke="#ff7a19" stroke-width="3"/>
+              <circle cx="19" cy="44" r="7" fill="#fff3a1" stroke="#ff421e" stroke-width="4"/>
+              <path d="m32 27 9-10m-3 17 10-10" stroke="#fff4a8" stroke-linecap="round" stroke-width="3"/>
+              <path d="m7 31 2-4m-1 14 3-2m24-29 1-4" stroke="#ffdf4f" stroke-linecap="round" stroke-width="3"/>
+            </svg>
+          </span>
+          <span class="upgrade__name">Meteor</span>
+          <span class="upgrade__level">Lv. 4 <span aria-hidden="true">→</span> Lv. 5</span>
+          <span class="upgrade__description">+1 Projectile</span>
+        </button>
+
+        <button class="upgrade" type="button" aria-pressed="false">
+          <span class="upgrade__icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M12 34c-2-9 4-18 13-21-5 5-7 11-5 16 2 6 8 9 14 9s12-3 14-9c2-5 0-11-5-16 9 3 15 12 13 21-2 12-13 18-22 18S14 46 12 34Z" fill="#fa4921"/>
+              <path d="M19 36c1-6 6-10 13-11-3 4-3 8 0 11 3-3 3-7 0-11 7 1 12 5 13 11 1 7-5 12-13 12s-14-5-13-12Z" fill="#ffd735"/>
+              <path d="M6 32c3 15 14 24 26 24s23-9 26-24M16 19l-5-5m37 5 5-5" stroke="#ff9e25" stroke-linecap="round" stroke-width="3"/>
+              <path d="m28 48 4 6 4-6" fill="#fff188"/>
+            </svg>
+          </span>
+          <span class="upgrade__name">Fire Nova</span>
+          <span class="upgrade__level">Lv. 3 <span aria-hidden="true">→</span> Lv. 4</span>
+          <span class="upgrade__description">+20% Area</span>
+        </button>
+
+        <button class="upgrade" type="button" aria-pressed="false">
+          <span class="upgrade__icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M34 4c2 14-7 17-5 26 1 4 4 6 7 6 0-6 3-10 7-13 8 17 5 29-3 35-8 6-21 1-23-9-2-9 3-15 11-22-1 11 2 15 5 16-2-9 5-15 1-26Z" fill="#ffb91e" stroke="#ff5a1f" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M33 31c1 6-4 8-3 13 1 4 4 6 7 5 4-2 5-6 2-11-1 3-2 4-4 4 2-4 1-7-2-11Z" fill="#fff276"/>
+              <path d="m9 39 5 2m-5 8 7-1m35-7 5-3m-6 13 7 2M29 8l-1-4m13 7 4-5" stroke="#ffcf38" stroke-linecap="round" stroke-width="3"/>
+            </svg>
+          </span>
+          <span class="upgrade__name">Inferno Strike</span>
+          <span class="upgrade__level">New!</span>
+          <span class="upgrade__description">Summon a column of flames.</span>
+        </button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

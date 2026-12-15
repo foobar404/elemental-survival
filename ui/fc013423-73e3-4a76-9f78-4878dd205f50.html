@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Over</title>
+  <style>
+    :root {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #f3f5e9;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --muted: #e4d7bd;
+      --line: rgba(218, 227, 188, 0.3);
+      --gold: #ffc54d;
+      --orange: #ff9a32;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      background: transparent;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      overflow-y: auto;
+      padding: 1.25rem;
+      background: rgba(4, 6, 9, 0.56);
+    }
+
+    .overlay[hidden] {
+      display: none !important;
+    }
+
+    .backdrop {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at center, rgba(65, 27, 16, 0.12), rgba(4, 6, 9, 0.35) 78%);
+    }
+
+    .backdrop::before,
+    .backdrop::after {
+      position: absolute;
+      content: "";
+      width: 19rem;
+      height: 19rem;
+      border: 1px solid rgba(255, 197, 77, 0.09);
+      border-radius: 50%;
+      transform: rotate(-28deg) scaleY(0.42);
+    }
+
+    .backdrop::before {
+      top: -10rem;
+      left: -7rem;
+    }
+
+    .backdrop::after {
+      right: -9rem;
+      bottom: -11rem;
+    }
+
+    .dialog {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 33rem);
+      padding: clamp(1.25rem, 3.2vw, 2rem);
+      text-align: center;
+      border: 2px solid rgba(255, 197, 77, 0.9);
+      border-radius: 0.55rem 0.18rem;
+      background:
+        linear-gradient(145deg, rgba(35, 22, 18, 0.98), rgba(15, 17, 23, 0.97) 70%);
+      box-shadow:
+        0 0 1.1rem rgba(255, 151, 43, 0.45),
+        0 2rem 6rem rgba(0, 0, 0, 0.68),
+        inset 0 0 1.8rem rgba(0, 0, 0, 0.35);
+    }
+
+    .dialog::before {
+      position: absolute;
+      top: 0;
+      left: 18%;
+      width: 64%;
+      height: 1px;
+      content: "";
+      background: linear-gradient(90deg, transparent, #ffe486, transparent);
+      box-shadow: 0 0 0.75rem rgba(255, 154, 50, 0.8);
+    }
+
+    .title-banner {
+      position: relative;
+      width: min(100%, 27rem);
+      margin: 0 auto;
+      padding: 0.55rem 2rem 0.65rem;
+      border: 2px solid var(--gold);
+      background: linear-gradient(110deg, rgba(34, 20, 15, 0.96), rgba(28, 17, 18, 0.94));
+      clip-path: polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%);
+      filter: drop-shadow(0 0 0.65rem rgba(255, 164, 40, 0.75)) drop-shadow(0 0 1.2rem rgba(255, 76, 25, 0.35));
+    }
+
+    .title-banner::before,
+    .title-banner::after {
+      position: absolute;
+      top: 50%;
+      width: 0.65rem;
+      height: 0.65rem;
+      content: "";
+      border: 2px solid #ffe486;
+      background: #f5842e;
+      transform: translateY(-50%) rotate(45deg);
+      box-shadow: 0 0 0.7rem #ff9b37;
+    }
+
+    .title-banner::before {
+      left: 0.7rem;
+    }
+
+    .title-banner::after {
+      right: 0.7rem;
+    }
+
+    .crest {
+      width: 3.25rem;
+      height: 3.25rem;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 0.8rem;
+      border: 2px solid #d5bd79;
+      border-radius: 50%;
+      color: #ffe599;
+      background: radial-gradient(circle at 35% 25%, #7a5540, #242b26 70%);
+      box-shadow: 0 0 0 3px rgba(11, 16, 14, 0.8), 0 0 1rem rgba(232, 200, 121, 0.2);
+    }
+
+    .crest__mark {
+      color: inherit;
+      font-size: 1.45rem;
+      line-height: 1;
+      text-shadow: 0 2px 6px #160f08;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.3rem;
+      color: #ffdc72;
+      font-size: 0.68rem;
+      font-weight: 750;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 5px #000;
+    }
+
+    h1 {
+      margin: 0;
+      color: #fff1b7;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.2rem, 8vw, 3.15rem);
+      font-weight: 900;
+      letter-spacing: 0.035em;
+      line-height: 1;
+      text-shadow: 0 2px 0 #b44719, 0 0 1rem rgba(255, 207, 87, 0.7);
+    }
+
+    .summary {
+      margin: 0.95rem 0 1.4rem;
+      color: #e4d7bd;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.5;
+      text-shadow: 0 2px 5px #000;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin: 0;
+      text-align: left;
+    }
+
+    .stat {
+      min-width: 0;
+      padding: 0.95rem 1rem 0.9rem;
+      border: 1px solid rgba(255, 177, 64, 0.68);
+      border-radius: 0.45rem 0.12rem;
+      background: linear-gradient(145deg, rgba(31, 20, 19, 0.96), rgba(14, 15, 22, 0.94) 74%);
+      box-shadow: 0 0 0.65rem rgba(255, 118, 34, 0.2), inset 0 0 1rem rgba(0, 0, 0, 0.35);
+    }
+
+    .stat dt {
+      color: var(--muted);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-shadow: 0 1px 3px #000;
+    }
+
+    .stat dd {
+      margin: 0.45rem 0 0;
+      color: #fff8e9;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.5rem;
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      text-shadow: 0 2px 0 #6d2d18, 0 0 0.7rem rgba(255, 184, 70, 0.2);
+    }
+
+    .stat dd span {
+      color: #ffdc72;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 650;
+      letter-spacing: 0;
+    }
+
+    .actions {
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 1.25rem;
+    }
+
+    button {
+      width: 100%;
+      min-height: 3.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid transparent;
+      border-radius: 0.45rem 0.12rem;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 750;
+      cursor: pointer;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+      transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    button:focus-visible {
+      outline: 2px solid #fff3c6;
+      outline-offset: 3px;
+    }
+
+    .retry {
+      color: #321708;
+      border-color: #ffe486;
+      background: linear-gradient(180deg, #ffbd55, #f07827);
+      box-shadow: 0 0 0.9rem rgba(255, 145, 39, 0.65), inset 0 1px rgba(255, 244, 168, 0.75);
+      text-shadow: 0 1px rgba(255, 238, 181, 0.55);
+    }
+
+    .retry:hover {
+      background: linear-gradient(180deg, #ffd978, #ff953c);
+      box-shadow: 0 0 1.3rem rgba(255, 164, 40, 0.9), inset 0 1px rgba(255, 244, 168, 0.8);
+    }
+
+    .retry__arrow {
+      font-size: 1.15rem;
+      line-height: 0.8;
+    }
+
+    .exit {
+      color: #eee3ce;
+      border-color: rgba(218, 227, 188, 0.36);
+      background: linear-gradient(145deg, rgba(32, 27, 25, 0.96), rgba(15, 17, 23, 0.94));
+    }
+
+    .exit:hover {
+      border-color: #ffbd55;
+      background: linear-gradient(145deg, rgba(61, 34, 22, 0.96), rgba(20, 19, 23, 0.96));
+      box-shadow: 0 0 0.8rem rgba(255, 145, 39, 0.3);
+    }
+
+    @media (max-width: 26rem) {
+      .overlay {
+        padding: 0.75rem;
+      }
+
+      .dialog {
+        padding: 1.55rem 1.15rem;
+      }
+
+      .stat {
+        padding: 0.8rem 0.75rem;
+      }
+
+      .stat dd {
+        font-size: 1.2rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay" id="game-over" hidden>
+    <div class="backdrop" aria-hidden="true"></div>
+    <main class="dialog" role="dialog" aria-modal="true" aria-labelledby="game-over-title" aria-describedby="game-over-summary">
+      <div class="crest" aria-hidden="true"><span class="crest__mark">☠</span></div>
+      <div class="title-banner">
+        <p class="eyebrow">Your run has ended</p>
+        <h1 id="game-over-title">GAME OVER</h1>
+      </div>
+      <p class="summary" id="game-over-summary">The grove grows quiet. Here's how far you made it.</p>
+
+      <dl class="stats" aria-label="Run statistics">
+        <div class="stat">
+          <dt>Time survived</dt>
+          <dd id="survival-time">00:00</dd>
+        </div>
+        <div class="stat">
+          <dt>Creatures slain</dt>
+          <dd id="creatures-slain">0</dd>
+        </div>
+        <div class="stat">
+          <dt>Peak level</dt>
+          <dd id="peak-level">1</dd>
+        </div>
+        <div class="stat">
+          <dt>XP earned</dt>
+          <dd><span id="experience-earned">0</span> <span>XP</span></dd>
+        </div>
+      </dl>
+
+      <div class="actions">
+        <button class="retry" id="retry-button" type="button">
+          Try again <span class="retry__arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="exit" id="exit-button" type="button">Exit to menu</button>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

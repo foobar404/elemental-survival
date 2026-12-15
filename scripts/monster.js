@@ -1,7 +1,7 @@
 game.params({
   monsterFollowSpeed: 2,
   monsterStopDistance: 1.5,
-  monsterHealth: 3,
+  monsterHealth: 1,
   monsterDamage: 1,
   monsterAttackIntervalSeconds: 1
 });
@@ -45,17 +45,13 @@ if (!Number.isFinite(game.params.monsterAttackIntervalSeconds) || game.params.mo
   throw new RangeError("Monster attack interval must be greater than zero.");
 }
 
-function randomInteger(minimum, maximum) {
-  return Math.floor(Math.random() * (maximum - minimum + 1)) + minimum;
-}
-
 function randomNumber(minimum, maximum) {
   return minimum + Math.random() * (maximum - minimum);
 }
 
-const monsterFollowSpeed = game.params.monsterFollowSpeed * randomNumber(0.5, 3);
-const maxMonsterHealth = game.params.monsterHealth * randomInteger(1, 10);
-const monsterDamage = game.params.monsterDamage * randomInteger(1, 5);
+const monsterFollowSpeed = game.params.monsterFollowSpeed * randomNumber(0.3, 0.8);
+const maxMonsterHealth = game.params.monsterHealth;
+const monsterDamage = game.params.monsterDamage;
 let monsterHealth = maxMonsterHealth;
 let monsterDefeated = false;
 let attackElapsedSeconds = 0;

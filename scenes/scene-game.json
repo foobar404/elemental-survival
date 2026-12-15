@@ -3,7 +3,9 @@
   "dimension": "3d",
   "id": "scene-3dc2b91b-1bdc-40b7-8043-0217fdacce5a",
   "scriptFiles": [
-    "scripts/spawner.js"
+    "scripts/spawner.js",
+    "scripts/game-over.js",
+    "scripts/level-up.js"
   ],
   "scriptParams": {
     "monsterSpawnRadius": 2
@@ -70,31 +72,6 @@
       "billboardZ": true
     },
     {
-      "id": "dc4b5f54-8f4b-4689-950f-228b3c8e7d1a",
-      "name": "Scene Instance",
-      "parentId": "f2ba2cf3-d10c-4d0c-a06d-c229c7cda4df",
-      "groups": [],
-      "receiveShadow": true,
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        1,
-        1,
-        1
-      ],
-      "type": "scene-instance",
-      "sceneId": "scene-a5557ff5-bf0d-4060-a6f1-0a0b4ce6eb9b",
-      "overrides": []
-    },
-    {
       "id": "7118a596-84c7-404e-aca0-04090eae3db8",
       "name": "Background",
       "parentId": "f2ba2cf3-d10c-4d0c-a06d-c229c7cda4df",
@@ -116,7 +93,7 @@
         1
       ],
       "type": "sprite",
-      "textureAssetId": "assets/Elemental-Grove_-Ancient-Ruins-and-Ponds-pixel-art.png",
+      "textureAssetId": "assets/maps/Vast-Volcanic-Ruins-Map-pixel-art-8x.png",
       "color": "#ffffff",
       "billboard": false,
       "antialias": false,
@@ -127,16 +104,16 @@
       "textureRepeatX": 100,
       "textureRepeatY": 100,
       "textureCrop": {
-        "width": 512,
-        "height": 341,
+        "width": 4096,
+        "height": 2728,
         "offsetX": 0,
         "offsetY": 0,
         "unit": "pixels"
       },
       "animation": {
         "enabled": true,
-        "frameWidth": 512,
-        "frameHeight": 341,
+        "frameWidth": 4096,
+        "frameHeight": 2728,
         "sequences": [
           {
             "name": "Default",
@@ -148,6 +125,82 @@
           }
         ]
       }
+    },
+    {
+      "id": "508816a7-d394-4d6c-b833-22c868631697",
+      "name": "Level Up",
+      "parentId": "f2ba2cf3-d10c-4d0c-a06d-c229c7cda4df",
+      "enabled": true,
+      "groups": [],
+      "receiveShadow": true,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "type": "ui",
+      "overlay": true
+    },
+    {
+      "id": "fc013423-73e3-4a76-9f78-4878dd205f50",
+      "name": "Game Over",
+      "parentId": "f2ba2cf3-d10c-4d0c-a06d-c229c7cda4df",
+      "enabled": true,
+      "groups": [],
+      "receiveShadow": true,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "type": "ui",
+      "overlay": true
+    },
+    {
+      "id": "dc4b5f54-8f4b-4689-950f-228b3c8e7d1a",
+      "name": "HUD",
+      "parentId": "f2ba2cf3-d10c-4d0c-a06d-c229c7cda4df",
+      "enabled": true,
+      "groups": [],
+      "receiveShadow": true,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "type": "scene-instance",
+      "sceneId": "scene-a5557ff5-bf0d-4060-a6f1-0a0b4ce6eb9b",
+      "overrides": []
     },
     {
       "id": "798f9e3f-124d-4068-a6fa-1c853d202473",
@@ -200,7 +253,9 @@
       "type": "scene-instance",
       "sceneId": "main",
       "scriptParams": {
-        "playerAttackRadius": 9
+        "playerAttackRadius": 9,
+        "playerAttackType": "",
+        "playerMoveSpeed": 2
       }
     }
   ]

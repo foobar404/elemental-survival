@@ -15,27 +15,8 @@ if (player.physicsType !== "dynamic") {
   throw new Error("Player controls require a dynamic Player Collider.");
 }
 
-const healthBarFill = player.getNode("Healthbar Fill");
-const healthBarWidth = 1.1;
-
-if (!healthBarFill) {
-  throw new Error("Player controls require a Healthbar Fill under the Player Collider.");
-}
-
 if (!Number.isFinite(game.params.playerHealth) || game.params.playerHealth <= 0) {
   throw new RangeError("Player health must be greater than zero.");
-}
-
-function updateHealthBar(health) {
-  const ratio = Math.max(0, Math.min(1, health / game.params.playerHealth));
-  if (ratio === 0) {
-    healthBarFill.enabled = false;
-    return;
-  }
-
-  healthBarFill.enabled = true;
-  healthBarFill.scale.x = ratio;
-  healthBarFill.position.x = -healthBarWidth * (1 - ratio) / 2;
 }
 
 const stopListeningForDamage = game.signals.on("player-damaged", async ({ damage }) => {
@@ -46,7 +27,6 @@ const stopListeningForDamage = game.signals.on("player-damaged", async ({ damage
   const health = await game.state.get("playerHealth", game.params.playerHealth);
   const remainingHealth = Math.max(0, health - damage);
   await game.state.set("playerHealth", remainingHealth);
-  updateHealthBar(remainingHealth);
 });
 
 const stopListeningForHealing = game.signals.on("player-healed", async ({ amount }) => {
@@ -57,7 +37,6 @@ const stopListeningForHealing = game.signals.on("player-healed", async ({ amount
   const health = await game.state.get("playerHealth", game.params.playerHealth);
   const restoredHealth = Math.min(game.params.playerHealth, health + amount);
   await game.state.set("playerHealth", restoredHealth);
-  updateHealthBar(restoredHealth);
 });
 
 game.input.on("pressed", ({ device, control }) => {
@@ -74,8 +53,8 @@ game.onStart(async () => {
   const position = player.THREE.getWorldPosition(new THREE.Vector3());
   await game.state.set("playerPosition", position.toArray());
   await game.state.set("playerFacingDirection", facingDirection);
+  await game.state.set("playerMaxHealth", game.params.playerHealth);
   await game.state.set("playerHealth", game.params.playerHealth);
-  updateHealthBar(game.params.playerHealth);
 });
 
 game.onUpdate(async () => {
